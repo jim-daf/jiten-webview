@@ -1,6 +1,7 @@
 package dev.obfusk.jiten_webview
 
 import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -10,6 +11,7 @@ import android.webkit.CookieManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import java.util.*
@@ -62,7 +64,11 @@ class MainActivity : AppCompatActivity() {
                 override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean =
                     Uri.parse(url).let {
                         if (it.authority != server) {
-                            startActivity(Intent(Intent.ACTION_VIEW, it))
+                            try {
+                                startActivity(Intent(Intent.ACTION_VIEW, it))
+                            } catch (e: ActivityNotFoundException) {
+                                Toast.makeText(this@MainActivity, "No app found to open this link", Toast.LENGTH_SHORT).show()
+                            }
                             true
                         } else {
                             false
